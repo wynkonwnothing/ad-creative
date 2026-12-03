@@ -1,0 +1,215 @@
+:root {
+  /* 墨黑（默认）：中性石墨色阶，卡片比底色亮一档，靠这层差分离出面板 */
+  --bg: #0b0b0c;
+  --bg-sidebar: #08080a;
+  --bg-topbar: #0e0e10;
+  --surface: #16171a;
+  --surface-2: #1c1d21;
+  --surface-3: #25262b;
+  --surface-hover: #1e1f24;
+  --sunken: #101113;
+
+  /* hairlines */
+  --line: rgba(240, 243, 247, 0.08);
+  --line-strong: rgba(240, 243, 247, 0.16);
+
+  /* text roles — 三档都过 4.5:1，弱文字不再靠"看不清"制造层级 */
+  --text: #f0efeb;
+  --text-2: #a1a0a0;
+  --text-3: #8a8a90;
+
+  /* one accent: brass, used for the current thing only */
+  --accent: #e3c07d;
+  --accent-hover: #eccb8d;
+  --accent-soft: rgba(227, 192, 125, 0.12);
+  --accent-wash: rgba(227, 192, 125, 0.06);
+  --accent-line: rgba(227, 192, 125, 0.34);
+  --accent-text: #e3c07d;
+  --on-accent: #17140f;
+
+  /* progress: 只用于进度，与动作色（黄铜）分开 */
+  --progress: #5b9dff;
+  --progress-soft: rgba(91, 157, 255, 0.16);
+  --progress-line: rgba(91, 157, 255, 0.4);
+
+  /* semantic, toned down */
+  --ok: #58c08c;
+  --ok-soft: rgba(88, 192, 140, 0.13);
+  --ok-line: rgba(88, 192, 140, 0.24);
+  --warn: #e2b45f;
+  --warn-soft: rgba(226, 180, 95, 0.13);
+  --warn-line: rgba(226, 180, 95, 0.24);
+  --warn-text: #f0c27e;
+  --danger: #e8837a;
+  --danger-soft: rgba(232, 131, 122, 0.12);
+  --danger-line: rgba(232, 131, 122, 0.24);
+  --danger-line-strong: rgba(232, 131, 122, 0.42);
+  --danger-text: #f09c8e;
+
+  /* 主题无关的中性叠色，避免各页面各写一个 alpha */
+  --hover: rgba(255, 255, 255, 0.05);
+  --inset-hi: rgba(255, 255, 255, 0.05);
+  --scrollbar: #2a2a2e;
+  --scrollbar-hover: #333338;
+
+  /* 数据色：只用于图表与占比条，界面装饰仍然只用黄铜 */
+  --chart-1: #e3c07d;
+  --chart-2: #7ec9a8;
+  --chart-3: #86a9d8;
+  --chart-4: #c98fae;
+  --chart-5: #a79ac9;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --font: "Segoe UI", -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms;
+  --t-base: 180ms;
+
+  --sidebar-w: 240px;
+  --topbar-h: 56px;
+}
+
+/* 深蓝：取自截图（页面 #0d1017 / 卡片 #121a2b / 按钮蓝 #175efa） */
+:root[data-theme="navy"] {
+  --bg: #0d1017;
+  --bg-sidebar: #0a0d14;
+  --bg-topbar: #10141d;
+  --surface: #121a2b;
+  --surface-2: #162038;
+  --surface-3: #1c2745;
+  --surface-hover: #19233d;
+  --sunken: #0e1421;
+
+  --line: rgba(148, 180, 255, 0.1);
+  --line-strong: rgba(148, 180, 255, 0.2);
+
+  --text: #e9eef8;
+  --text-2: #9aa5bb;
+  --text-3: #8b95a9;
+
+  --accent: #175efa;
+  --accent-hover: #2f6bf5;
+  --accent-soft: rgba(23, 94, 250, 0.14);
+  --accent-wash: rgba(23, 94, 250, 0.06);
+  --accent-line: rgba(74, 128, 255, 0.5);
+  --accent-text: #7aa2ff;
+  --on-accent: #ffffff;
+
+  --progress: #6f9dff;
+  --progress-soft: rgba(111, 157, 255, 0.18);
+  --progress-line: rgba(111, 157, 255, 0.45);
+
+  --hover: rgba(148, 180, 255, 0.07);
+  --inset-hi: rgba(148, 180, 255, 0.06);
+  --scrollbar: #26314a;
+  --scrollbar-hover: #31405f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent-line);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.dim {
+  color: var(--text-3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,18 @@
+# runtime state
+server-go/data/state.json
+server-go/data/*.tmp
+
+# user uploads
+server-go/uploads/*
+!server-go/uploads/.gitkeep
+
+# local binaries
+server-go/*.exe
+
+# toolchains / local tooling
+.tools/
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,266 @@
+.chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px 12px;
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.legend-swatch--mint {
+  background: var(--chart-2);
+}
+
+.legend-swatch--blue {
+  background: var(--chart-3);
+}
+
+.legend-swatch--block {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.45;
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 5;
+  min-width: 132px;
+  padding: 9px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translate(-50%, 0);
+}
+
+.chart-tooltip__date {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.chart-tooltip__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 5px;
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.chart-tooltip__row strong {
+  color: var(--text);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* ---------------- funnel ---------------- */
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 2px;
+}
+
+.funnel__step {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.funnel__step:last-child {
+  border-bottom: 0;
+}
+
+.funnel__label {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.funnel__value {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.funnel__rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.funnel__bar {
+  grid-column: 2 / 4;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.funnel__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.funnel__bar--soft span {
+  background: var(--chart-2);
+}
+
+.funnel__bar--faint span {
+  background: var(--chart-3);
+}
+
+.funnel__note {
+  margin-top: 10px;
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+/* ---------------- share bar ---------------- */
+.share-bar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+.share-bar__seg {
+  height: 100%;
+  background: var(--accent);
+  border-right: 2px solid var(--surface);
+}
+
+.share-bar__seg:last-child {
+  border-right: 0;
+}
+
+.share-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.share-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.share-legend__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.share-legend__value {
+  color: var(--text-2);
+  font-family: var(--mono);
+}
+
+/* ---------------- scatter ---------------- */
+.scatter-wrap {
+  position: relative;
+  padding: 4px 2px 0;
+}
+
+.scatter-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.scatter-point {
+  cursor: pointer;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.scatter-point:hover {
+  opacity: 0.82;
+}
+
+.scatter-quadrant {
+  fill: var(--text-3);
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.scatter-label {
+  fill: var(--text-2);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.scatter-axis {
+  fill: var(--text-3);
+  font-size: 9px;
+}
+
+.scatter-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.scatter-avg {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
