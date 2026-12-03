@@ -1,5 +1,7 @@
 # PRISM · 素材中枢
 
+**简体中文** | [English](README.en.md)
+
 面向游戏买量团队的多平台广告素材管理平台。一个界面里完成 **素材入库 → 多平台推送 → 报表回流 → 洞察与排查**，把巨量、腾讯、快手、百度、Meta、Google、TikTok 的差异收敛到统一的连接器与数据模型里。
 
 - 后端：**Go 1.22+**，只依赖标准库
@@ -125,6 +127,8 @@ go test ./...
 
 ```text
 prism/
+  README.md                 中文说明
+  README.en.md              English README
   server-go/
     main.go                 HTTP 路由、静态托管、CORS
     models.go               领域模型
